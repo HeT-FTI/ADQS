@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>算法研发→量产 质量把控体系 · 一页纸思维导图</title>
+<style>
+  :root{
+    --blue:#2563eb;  --blue-bg:#eff6ff;
+    --orange:#ea580c; --orange-bg:#fff7ed;
+    --red:#dc2626;   --red-bg:#fef2f2;
+    --green:#16a34a; --green-bg:#f0fdf4;
+    --purple:#7c3aed; --purple-bg:#f5f3ff;
+    --ink:#1f2937;   --muted:#6b7280;  --line:#d1d5db;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    color:var(--ink); background:#f8fafc; padding:20px;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .page{
+    max-width:1200px; margin:0 auto; background:#fff;
+    border:1px solid #e5e7eb; border-radius:12px; overflow:hidden;
+    box-shadow:0 1px 3px rgba(0,0,0,.06);
+  }
+
+  /* ===== 顶部中心主题 ===== */
+  .root{
+    text-align:center; padding:22px 20px 0;
+    background:linear-gradient(135deg,#1d4ed8,#3b82f6);
+    color:#fff;
+  }
+  .root h1{font-size:24px; font-weight:700; letter-spacing:1px;}
+  .root .sub{font-size:13px; margin-top:6px; opacity:.92;}
+  .root .badges{margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+  .root .badge{
+    font-size:12px; padding:3px 10px; border-radius:999px;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+  }
+  .root .badge b{font-weight:700;}
+  .root .connector{width:2px; height:22px; background:var(--line); margin:14px auto 0;}
+
+  /* ===== 三列主干 ===== */
+  .branches{display:flex; position:relative; padding:0 20px 6px;}
+  .branches::before{
+    content:""; position:absolute; top:0; left:16.66%; right:16.66%;
+    height:2px; background:var(--line);
+  }
+  .branch{flex:1; position:relative; padding:22px 12px 0;}
+  .branch::before{
+    content:""; position:absolute; top:0; left:50%; width:2px; height:22px; background:var(--line);
+  }
+  .branch-head{
+    text-align:center; font-size:14px; font-weight:700; color:#fff;
+    padding:7px 6px; border-radius:8px; margin-bottom:10px;
+  }
+  .branch-head small{display:block; font-weight:400; font-size:11px; opacity:.9; margin-top:2px;}
+  .b-orange .branch-head{background:var(--orange);}
+  .b-blue   .branch-head{background:var(--blue);}
+  .b-red    .branch-head{background:var(--red);}
+
+  /* 主干内子项树线 */
+  .tree ul{list-style:none; padding-left:14px; position:relative;}
+  .tree li{position:relative; padding:5px 0 5px 14px; font-size:12.5px; line-height:1.45;}
+  .tree li::before{content:""; position:absolute; left:0; top:0; height:100%; border-left:1.5px solid var(--line);}
+  .tree li::after{content:""; position:absolute; left:0; top:16px; width:14px; border-top:1.5px solid var(--line);}
+  .tree li .t{font-weight:600;}
+  .tree li .d{color:var(--muted); font-size:11.5px;}
+
+  /* 主线门禁特殊样式 */
+  .gate{display:flex; gap:8px; align-items:flex-start; padding:6px 0 6px 6px; position:relative;}
+  .gate .gnum{
+    flex:0 0 auto; min-width:30px; text-align:center; font-size:11px; font-weight:700;
+    color:#fff; background:var(--blue); border-radius:5px; padding:2px 4px;
+  }
+  .gate .gbody .gt{font-weight:700; font-size:12.5px;}
+  .gate .gbody .gd{color:var(--muted); font-size:11px; margin-top:1px;}
+  .flow-arrow{color:var(--blue); text-align:center; font-size:13px; line-height:1; padding:1px 0;}
+
+  /* 交接项 */
+  .handoff{position:relative; padding:5px 0 5px 14px; font-size:12.5px;}
+  .handoff::before{content:""; position:absolute; left:0; top:0; height:100%; border-left:1.5px solid #fca5a5;}
+  .handoff::after{content:""; position:absolute; left:0; top:16px; width:14px; border-top:1.5px solid #fca5a5;}
+  .handoff .t{font-weight:600;}
+  .handoff .tag{font-size:10px; color:#fff; background:var(--red); border-radius:3px; padding:1px 4px; margin-left:4px;}
+
+  /* ===== 底部：三原则 + 分级 ===== */
+  .footer{padding:14px 20px 18px; border-top:1px solid #e5e7eb;}
+  .principles{display:flex; gap:10px;}
+  .principle{
+    flex:1; background:var(--green-bg); border:1px solid #bbf7d0; border-radius:8px;
+    padding:9px 11px;
+  }
+  .principle .pn{font-size:12px; font-weight:700; color:var(--green);}
+  .principle .pd{font-size:11.5px; color:var(--ink); margin-top:3px; line-height:1.4;}
+  .levels{
+    display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;
+  }
+  .level{
+    flex:1; min-width:200px; background:var(--purple-bg); border:1px solid #ddd6fe;
+    border-radius:8px; padding:8px 10px; font-size:11.5px;
+  }
+  .level b{color:var(--purple); font-size:12.5px;}
+
+  /* 责任矩阵 RACI */
+  .raci{margin-top:12px;}
+  .raci .rh{font-size:12px; font-weight:700; color:var(--purple); margin-bottom:6px;}
+  .raci table{width:100%; border-collapse:collapse; font-size:10.5px; background:#fff;}
+  .raci th,.raci td{border:1px solid #e5e7eb; padding:4px 5px; text-align:center; line-height:1.35;}
+  .raci th{background:#f3f4f6; font-weight:600; color:var(--ink); font-size:10.5px;}
+  .raci td:first-child{text-align:left; font-weight:600; background:#fafafa;}
+  .raci tr.sec td{background:#ede9fe; color:var(--purple); font-weight:700; text-align:left; font-size:10.5px; padding:3px 5px;}
+  .raci .a{color:var(--red); font-weight:700;}
+  .raci .r{color:var(--blue); font-weight:700;}
+  .raci .c{color:var(--orange); font-weight:700;}
+  .raci .i{color:var(--muted);}
+  .raci .dash{color:#cbd5e1;}
+  .raci .legend{font-size:10px; color:var(--muted); margin-top:5px; text-align:center;}
+
+  /* 角色职责与典型产出 */
+  .roles{margin-top:10px;}
+  .roles .rh{font-size:12px; font-weight:700; color:var(--purple); margin-bottom:6px;}
+  .roles table{width:100%; border-collapse:collapse; font-size:10.5px; background:#fff;}
+  .roles th,.roles td{border:1px solid #e5e7eb; padding:4px 6px; line-height:1.35; vertical-align:top;}
+  .roles th{background:#f3f4f6; font-weight:600; color:var(--ink); font-size:10.5px;}
+  .roles td:first-child{text-align:left; font-weight:700; background:#fafafa; white-space:nowrap;}
+  .roles td:nth-child(2){text-align:left;}
+  .roles td:nth-child(3){text-align:left; color:var(--muted);}
+
+  .foot-note{text-align:center; font-size:11px; color:var(--muted); margin-top:10px;}
+
+  @media print{
+    body{background:#fff; padding:0;}
+    .page{border:none; box-shadow:none;}
+    @page{size:A4 landscape; margin:8mm;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 中心主题 -->
+  <div class="root">
+    <h1>算法研发 → 量产交付 质量把控体系</h1>
+    <div class="sub">小控制板 · 热泵节能/节费算法 · 控制器厂商 → 整机厂主控板联调</div>
+    <div class="badges">
+      <span class="badge">主线 <b>7 门禁</b> G0~G6</span>
+      <span class="badge">风险 <b>31 项</b>（P0 24 / P1 7）</span>
+      <span class="badge">放行铁律 <b>P0 未关闭不过门 + 签字</b></span>
+    </div>
+    <div class="connector"></div>
+  </div>
+
+  <!-- 三列主干 -->
+  <div class="branches">
+
+    <!-- 左：横切风险 -->
+    <div class="branch b-orange tree">
+      <div class="branch-head">横切风险<small>贯穿全程 · 项目级总负责人</small></div>
+      <ul>
+        <li><span class="t">版本管理混乱 <b style="color:var(--orange)">R2</b></span><div class="d">单一版本源 + 构建绑定 + 烧录回读防呆</div></li>
+        <li><span class="t">控制权职责真空/重叠 <b style="color:var(--orange)">R0</b></span><div class="d">执行器—控制方—兜底方 唯一责任制</div></li>
+        <li><span class="t">责任划分/签字缺失</span><div class="d">RACI 矩阵 + 每门放行签字</div></li>
+        <li><span class="t">事故不复盘闭环</span><div class="d">8D/5Why + 三产物（根因/回归/清单）</div></li>
+      </ul>
+    </div>
+
+    <!-- 中：主线 7 门禁 -->
+    <div class="branch b-blue">
+      <div class="branch-head">主线 · 7 门禁<small>阶段准出门</small></div>
+      <div class="gate">
+        <span class="gnum">G0</span>
+        <div class="gbody"><div class="gt">需求与架构</div><div class="gd">控制权架构 · 接口 · 量纲 · 上电时序</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="gate">
+        <span class="gnum">G1</span>
+        <div class="gbody"><div class="gt">算法设计与兜底</div><div class="gd">兜底逻辑 · 状态机 · 保护项 · 仲裁</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="gate">
+        <span class="gnum">G2</span>
+        <div class="gbody"><div class="gt">编码与软件验证</div><div class="gd">静态/MIL/SIL/单元 · 测试左移</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="gate">
+        <span class="gnum">G3</span>
+        <div class="gbody"><div class="gt">硬件在环 HIL</div><div class="gd">故障注入 · 保护触发时序</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="gate">
+        <span class="gnum">G4</span>
+        <div class="gbody"><div class="gt">台架测试</div><div class="gd">保护实测触发 · 上电 · 粘连</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="gate">
+        <span class="gnum">G5</span>
+        <div class="gbody"><div class="gt">整机联调</div><div class="gd">准入5项 · 分阶段 · 急停 · 日志</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="gate">
+        <span class="gnum">G6</span>
+        <div class="gbody"><div class="gt">量产放行与变更</div><div class="gd">版本冻结 · 变更评审 · 出厂抽检</div></div>
+      </div>
+    </div>
+
+    <!-- 右：交接风险 -->
+    <div class="branch b-red">
+      <div class="branch-head">交接风险<small>炸机主战场 · 非流程空隙</small></div>
+      <div class="handoff"><span class="t">需求 → 算法设计</span><span class="tag">接口不一致</span></div>
+      <div class="handoff"><span class="t">算法 → 编码</span><span class="tag">设计走样</span></div>
+      <div class="handoff"><span class="t">软件 → 上硬件</span><span class="tag">R3 测试不充分</span></div>
+      <div class="handoff"><span class="t">我司 → 整机厂</span><span class="tag">R2 通电即炸</span></div>
+      <div class="handoff"><span class="t">联调 → 量产</span><span class="tag">变更/冻结</span></div>
+    </div>
+
+  </div>
+
+  <!-- 底部：三原则 + 分级 -->
+  <div class="footer">
+    <div class="principles">
+      <div class="principle">
+        <div class="pn">① 默认安全 fail-safe</div>
+        <div class="pd">任何异常（通讯中断/传感器失效/看门狗超时/参数越界）→ 进入安全态（停机/卸载），不保持当前输出。</div>
+      </div>
+      <div class="principle">
+        <div class="pn">② 同一执行器责任唯一</div>
+        <div class="pd">直接驱动的一侧内嵌完整独立保护；另一侧只做目标值合理性校验。禁止两边都管/都不管。</div>
+      </div>
+      <div class="principle">
+        <div class="pn">③ 保护纵深三层</div>
+        <div class="pd">L1 算法层（限幅/状态机）→ L2 固件层（独立看门狗/硬限幅）→ L3 硬件层（过流/温度/压力/熔断）。</div>
+      </div>
+    </div>
+    <div class="levels">
+      <div class="level"><b>P0</b> 直接导致压缩机损坏/炸机、人身伤害、重大财产 → <b>未关闭不得过门</b></div>
+      <div class="level"><b>P1</b> 故障停机、器件可靠性下降、现场抢修 → 书面缓解方可过门</div>
+      <div class="level"><b>P2</b> 性能/节能率不达标、体验 → 记录排期，不阻塞门禁</div>
+    </div>
+
+    <div class="raci">
+      <div class="rh">责任矩阵 RACI</div>
+      <table>
+        <thead>
+          <tr>
+            <th>活动 / 风险 / 交接</th>
+            <th>算法</th>
+            <th>测试</th>
+            <th>架构</th>
+            <th>客户接口</th>
+            <th>项目负责人</th>
+            <th>后端</th>
+            <th>前端</th>
+            <th>硬件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="sec"><td colspan="9">环节活动</td></tr>
+          <tr>
+            <td>冻结控制权架构 (G0)</td>
+            <td><span class="c">C</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="a">A</span>/<span class="r">R</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="c">C</span></td>
+          </tr>
+          <tr>
+            <td>兜底逻辑审查 (G1)</td>
+            <td><span class="a">A</span>/<span class="r">R</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>软件/HIL/台架验证 (G2~G4)</td>
+            <td><span class="c">C</span></td>
+            <td><span class="a">A</span>/<span class="r">R</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="c">C</span></td>
+          </tr>
+          <tr>
+            <td>整机联调 (G5)</td>
+            <td><span class="r">R</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="a">A</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>量产放行 (G6)</td>
+            <td><span class="r">R</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="a">A</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+
+          <tr class="sec"><td colspan="9">横切风险（贯穿全程 · 项目级总负责人兜底）</td></tr>
+          <tr>
+            <td>版本管理 (R2)</td>
+            <td><span class="c">C</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="a">A</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>控制权职责 (R0)</td>
+            <td><span class="c">C</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="a">A</span>/<span class="r">R</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="a">A</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="c">C</span></td>
+          </tr>
+          <tr>
+            <td>责任签字</td>
+            <td><span class="r">R</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="a">A</span>/<span class="r">R</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="i">I</span></td>
+          </tr>
+          <tr>
+            <td>事故复盘闭环</td>
+            <td><span class="c">C</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="a">A</span>/<span class="r">R</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+
+          <tr class="sec"><td colspan="9">交接风险（环节之间 · 炸机主战场）</td></tr>
+          <tr>
+            <td>需求 → 算法设计</td>
+            <td><span class="c">C</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="a">A</span>/<span class="r">R</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>算法 → 编码</td>
+            <td><span class="a">A</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="i">I</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>软件 → 上硬件</td>
+            <td><span class="c">C</span></td>
+            <td><span class="a">A</span>/<span class="r">R</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>我司 → 整机厂</td>
+            <td><span class="r">R</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="a">A</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>联调 → 量产</td>
+            <td><span class="c">C</span></td>
+            <td><span class="c">C</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="a">A</span>/<span class="r">R</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="r">R</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="legend">
+        <span class="a">A</span>=最终负责 &nbsp;·&nbsp; <span class="r">R</span>=执行 &nbsp;·&nbsp; <span class="c">C</span>=被咨询 &nbsp;·&nbsp; <span class="i">I</span>=知情
+      </div>
+    </div>
+
+    <div class="roles">
+      <div class="rh">角色职责与典型产出</div>
+      <table>
+        <thead>
+          <tr>
+            <th>角色</th>
+            <th>职责</th>
+            <th>典型产出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>算法负责人</td><td>节能/节费控制算法、保护逻辑、安全状态机、参数边界表、仲裁优先级设计</td><td>算法设计文档、兜底逻辑设计、参数边界表、仲裁表</td></tr>
+          <tr><td>测试负责人</td><td>分层测试（静态/单元/MIL/SIL/HIL/台架）、故障注入、历史事故回归</td><td>测试报告、用例清单、放行记录</td></tr>
+          <tr><td>架构负责人</td><td>控制权架构、接口规格书、数据字典、上电时序、系统级 FMEA</td><td>架构决策书、接口规格书、数据字典、FMEA 表</td></tr>
+          <tr><td>客户接口人</td><td>与整机厂对接、联调协调、接口变更双方确认</td><td>联调协议、接口会签、需求确认单</td></tr>
+          <tr><td>项目负责人</td><td>横切风险总负责、门禁放行签字、版本冻结、变更评审</td><td>放行单、基准版本、变更评审记录</td></tr>
+          <tr><td>后端固件</td><td>固件代码（看门狗、GPIO、串口、硬限幅、上电初始化）、版本打 tag、构建记录单</td><td>固件源码、烧录文件、构建记录单</td></tr>
+          <tr><td>前端烧录</td><td>按"当前应烧版本"烧录、回读校验、留痕</td><td>烧录记录、回读校验、板-版本映射</td></tr>
+          <tr><td>硬件</td><td>电路板设计、GPIO 默认电平、隔离/共地/EMC</td><td>原理图、PCB、默认电平定义</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foot-note">单一事实来源：[00_总纲_门禁体系与总映射] · 完整 31 项风险可筛版见「检查清单/00_总映射表_环节风险对策.csv」</div>
+  </div>
+
+</div>
+</body>
+</html>
